@@ -1,0 +1,66 @@
+"use client";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+import { Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
+
+const LoginForm = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  return (
+    <form className="space-y-4">
+      <div className="space-y-1.5">
+        <FieldLabel htmlFor="input-field-username">Email Address</FieldLabel>
+        <Input
+          className="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm dark:bg-input/30 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40"
+          id="input-field-username"
+          type="email"
+          placeholder="Enter your email"
+        />
+      </div>
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between">
+          <FieldLabel htmlFor="input-field-username">Password</FieldLabel>
+          <Link
+            className="text-xs text-green-600 hover:underline"
+            href="/forgot-password"
+          >
+            Forgot password?
+          </Link>
+        </div>
+        <div className="relative">
+          <Input
+            className="h-9 rounded-md"
+            type={showPassword ? "text" : "password"}
+            placeholder="Enter your password"
+          />
+          <button
+            onClick={() => setShowPassword(!showPassword)}
+            type="button"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" />
+            ) : (
+              <Eye className="h-4 w-4" />
+            )}
+          </button>
+        </div>
+      </div>
+      <Button
+        size="default"
+        type="submit"
+        variant="default"
+        className="w-full h-9 rounded-md px-3 bg-green-600 text-white hover:bg-green-700"
+      >
+        {" "}
+        Sign in
+      </Button>
+    </form>
+  );
+};
+
+export default LoginForm;
