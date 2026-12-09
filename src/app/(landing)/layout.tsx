@@ -1,3 +1,4 @@
+import Footer from "@/components/landing/Footer";
 import Navbar from "@/components/Navbar";
 
 export default function LandingLayout({
@@ -11,6 +12,7 @@ export default function LandingLayout({
       <main className="flex-1">
         <div className="min-h-screen bg-white dark:bg-gray-950">{children}</div>
       </main>
+      <Footer />
     </div>
   );
 }

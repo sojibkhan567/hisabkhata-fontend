@@ -3,7 +3,6 @@ import { Menu } from "lucide-react";
 import ThemeToggle from "../ThemeToggle";
 import NoficationDropdrown from "../dashboard/header/notification-dropdrown";
 import AvatarDropdown from "../dashboard/header/avatar-dropdown";
-import { useState } from "react";
 
 const DashboardHeader = ({
   setOpen,
